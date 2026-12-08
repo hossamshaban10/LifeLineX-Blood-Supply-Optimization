@@ -1,0 +1,8 @@
+# Modifications made in the final audit
+Preserved: `results/main.csv` (md5 in `results/main.csv.md5`), ablation, sensitivity, pareto, evpi results. Old report kept as `report/REPORT_v1_before_audit.md`; old analysis script as `results/analyze_v1_backup.py`.
+* **Experiments**: added D/E extension suite (`run_experiments.py de_ext`, `run_extra.py`): seeds 5012–5019 completed (8 of 88); remaining documented in REPORT §8. Same configuration constants as the first 12 seeds. A, B, C not rerun.
+* **Logging only (no formulation change)**: `sim.py` records stage-level status (optimal / time-limited / carried), `run_experiments.py` adds columns and Failed/Infeasible classification.
+* **Statistics**: `analyze.py` uses per-scenario common seeds, adds effect sizes, relative change, Holm adjustment, a solver-status audit; `analyze_extra.py` unchanged.
+* **EVPI audit**: `test_evpi.py` (2 tests), `diagnostics.py evpi_audit` → `results/evpi_audit.csv`.
+* **Report corrections**: "32 sensitivity cells" → 36; Pareto slope "3–6" → 1.7–10.8; transport-cost sensitivity is structurally null (lexicographic); Pareto objective defined precisely; D/E sample size stated as 20, not 12; E runs with non-optimal unmet stage flagged.
+* **Code touched earlier in this project, disclosed**: `model.py` solve driver (per-stage limits, carried-incumbent fallback, stacked stochastic model) and `verifier.py` claim check (non-optimal stage claims may only be improved) were added after the first core tests; **`build()` (the constraints and objective vectors) is unchanged since it was validated** (source hash `b6282e40fb0705d3`). Core MILP tests and verifier mutation tests still pass (26/26).
